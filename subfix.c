@@ -52,7 +52,6 @@ int main(int argc, char const *argv[])
 		sprintf(time_line, "%02d:%02d:%02d,%03d --> %02d:%02d:%02d,%03d", time_interval.from.hours, time_interval.from.mins, time_interval.from.secs, time_interval.from.msecs,
 																time_interval.to.hours, time_interval.to.mins, time_interval.to.secs, time_interval.to.msecs);
 
-
 		fputs(time_line, file);
 	}
 
@@ -77,7 +76,6 @@ long get_next_time_line(char *buf){
 			}
 
 			buf[index++] = (char)c;
-
 		}
 
 		if(index == TIME_LINE_LENGTH){
@@ -107,7 +105,6 @@ void do_the_time_shift(time_interval_t *time_interval, int time_shift_msecs){
 
 	from_in_msecs += time_shift_msecs;
 	to_in_msecs += time_shift_msecs;
-
 
 	time_interval->from.msecs = (int)from_in_msecs%1000;
 	time_interval->from.secs = (int)from_in_msecs/1000%60;
