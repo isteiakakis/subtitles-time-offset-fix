@@ -1,26 +1,19 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-
 #define MAX_LINE_LENGTH 200
 #define TIME_LINE_LENGTH 29
 
 
-
 FILE *file;
-
-
 
 typedef struct{
 	int hours, mins, secs, msecs;
 } time_descriptor_t;
 
-typedef struct
-{
+typedef struct{
 	time_descriptor_t from, to;
 } time_interval_t;
-
-
 
 
 long get_next_time_line(char *buf);
