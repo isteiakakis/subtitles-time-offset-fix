@@ -109,20 +109,20 @@ time_interval_t breakdown_time_line(char *time_line){
 
 void do_the_time_shift(time_interval_t *time_interval, int time_shift_msecs){
 	
-	long from_in_msec = time_interval->from.msecs + 1000*time_interval->from.secs + 60*1000*time_interval->from.mins + 60*60*1000*time_interval->from.hours;
-	long to_in_msec = time_interval->to.msecs + 1000*time_interval->to.secs + 60*1000*time_interval->to.mins + 60*60*1000*time_interval->to.hours;
+	long from_in_msecs = time_interval->from.msecs + 1000*time_interval->from.secs + 60*1000*time_interval->from.mins + 60*60*1000*time_interval->from.hours;
+	long to_in_msecs = time_interval->to.msecs + 1000*time_interval->to.secs + 60*1000*time_interval->to.mins + 60*60*1000*time_interval->to.hours;
 
-	from_in_msec += time_shift_msecs;
-	to_in_msec += time_shift_msecs;
+	from_in_msecs += time_shift_msecs;
+	to_in_msecs += time_shift_msecs;
 
 
-	time_interval->from.msecs = (int)from_in_msec%1000;
-	time_interval->from.secs = (int)from_in_msec/1000%60;
-	time_interval->from.mins = (int)from_in_msec/1000/60%60;
-	time_interval->from.hours = (int)from_in_msec/1000/60/60;
+	time_interval->from.msecs = (int)from_in_msecs%1000;
+	time_interval->from.secs = (int)from_in_msecs/1000%60;
+	time_interval->from.mins = (int)from_in_msecs/1000/60%60;
+	time_interval->from.hours = (int)from_in_msecs/1000/60/60;
 
-	time_interval->to.msecs = (int)to_in_msec%1000;
-	time_interval->to.secs = (int)to_in_msec/1000%60;
-	time_interval->to.mins = (int)to_in_msec/1000/60%60;
-	time_interval->to.hours = (int)to_in_msec/1000/60/60;
+	time_interval->to.msecs = (int)to_in_msecs%1000;
+	time_interval->to.secs = (int)to_in_msecs/1000%60;
+	time_interval->to.mins = (int)to_in_msecs/1000/60%60;
+	time_interval->to.hours = (int)to_in_msecs/1000/60/60;
 }
