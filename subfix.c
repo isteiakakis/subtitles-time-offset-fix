@@ -65,12 +65,13 @@ long get_next_time_line(char *buf){
 	int index;
 	int c;
 	long curr_line_loc;
+	int r_flag;
 
 	while(1){
 		index = 0;
 		curr_line_loc = ftell(file);
 
-		while((c=fgetc(file)) != '\n'){
+		while((c = fgetc(file)) != '\n'){
 			if(c == EOF){
 				return -1;
 			}
@@ -78,9 +79,16 @@ long get_next_time_line(char *buf){
 			buf[index++] = (char)c;
 		}
 
+		if(buf[index-1] == '\r'){
+			buf[--index] = '\0';
+			r_flag = 1;
+		}else{
+			r_flag = 0;
+		}
+		
 		if(index == TIME_LINE_LENGTH){
 			if(buf[13] == '-' && buf[14] == '-' && buf[15] == '>'){ // weak checking
-				fseek(file, -(TIME_LINE_LENGTH+1), SEEK_CUR); // go to the beginning of the line (+1 because '\n' has been also read)
+				fseek(file, -(TIME_LINE_LENGTH + 1 + r_flag), SEEK_CUR); // go to the beginning of the line (+1 because '\n' has been also read)
 				return curr_line_loc;
 			}
 		}
