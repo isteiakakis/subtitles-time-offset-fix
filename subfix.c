@@ -79,6 +79,7 @@ long get_next_time_line(char *buf){
 			buf[index++] = (char)c;
 		}
 
+		// check for \r
 		if(buf[index-1] == '\r'){
 			buf[--index] = '\0';
 			r_flag = 1;
