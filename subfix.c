@@ -1,7 +1,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-#define MAX_LINE_LENGTH 200
+#define MAX_LINE_LENGTH 5000
 #define TIME_LINE_LENGTH 29
 
 
